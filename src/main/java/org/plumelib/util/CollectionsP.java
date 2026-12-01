@@ -426,9 +426,8 @@ public final class CollectionsP {
       return Arrays.deepEquals(oa1, oa2);
     }
 
-    if (o1 instanceof List<?> && o2 instanceof List<?>) {
-      List<? extends @Signed Object> l1 = (List<? extends @Signed Object>) o1;
-      List<? extends @Signed Object> l2 = (List<? extends @Signed Object>) o2;
+    if (o1 instanceof List<? extends @Signed Object> l1
+        && o2 instanceof List<? extends @Signed Object> l2) {
       int l1size = l1.size();
       if (l1size != l2.size()) {
         return false;
@@ -534,11 +533,7 @@ public final class CollectionsP {
       for (int i = 0; i < size; i++) {
         TO eltResult = f.apply(list.get(i));
         if (!(removeNull && eltResult == null)) {
-          @SuppressWarnings({
-            "UnusedVariable",
-            "PMD.UnusedLocalVariable",
-            "keyfor:argument" // confusing generics error
-          })
+          @SuppressWarnings({"UnusedVariable", "PMD.UnusedLocalVariable"})
           boolean ignore = result.add(eltResult);
         }
       }
@@ -553,11 +548,7 @@ public final class CollectionsP {
     for (FROM elt : iterable) {
       TO eltResult = f.apply(elt);
       if (!(removeNull && eltResult == null)) {
-        @SuppressWarnings({
-          "UnusedVariable",
-          "PMD.UnusedLocalVariable",
-          "keyfor:argument" // confusing generics error
-        })
+        @SuppressWarnings({"UnusedVariable", "PMD.UnusedLocalVariable"})
         boolean ignore = result.add(eltResult);
       }
     }
@@ -636,11 +627,7 @@ public final class CollectionsP {
     for (int i = 0; i < size; i++) {
       TO eltResult = f.apply(a[i]);
       if (!(removeNull && eltResult == null)) {
-        @SuppressWarnings({
-          "UnusedVariable",
-          "PMD.UnusedLocalVariable",
-          "keyfor:argument" // confusing generics error
-        })
+        @SuppressWarnings({"UnusedVariable", "PMD.UnusedLocalVariable"})
         boolean ignore = result.add(eltResult);
       }
     }
@@ -720,7 +707,10 @@ public final class CollectionsP {
    * @param orig a collection
    * @return a copy of {@code orig}, as described above
    */
-  @SuppressWarnings("nullness:argument") // problem with clone()
+  @SuppressWarnings({
+    "nullness:argument", // problem with clone()
+    "allcheckers:purity.functional.argument" // impure method; impure args are OK
+  })
   public static <
           T extends @Nullable DeepCopyable<T>,
           C extends @Growable @Shrinkable @IteratorPolyMod @Nullable Collection<T>>
