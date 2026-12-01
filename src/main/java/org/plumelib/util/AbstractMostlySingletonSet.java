@@ -5,13 +5,13 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Set;
-import org.checkerframework.checker.collectionownership.qual.PolyOwningCollection;
 import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.lock.qual.GuardSatisfied;
 import org.checkerframework.checker.modifiability.qual.Growable;
 import org.checkerframework.checker.modifiability.qual.Modifiable;
 import org.checkerframework.checker.modifiability.qual.Shrinkable;
 import org.checkerframework.checker.modifiability.qual.Unshrinkable;
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.checker.mustcall.qual.NotOwning;
 import org.checkerframework.checker.nullness.qual.KeyForBottom;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -109,8 +109,7 @@ public abstract class AbstractMostlySingletonSet<T extends @Signed Object> imple
   @Override
   @SuppressWarnings("allcheckers:purity.call")
   @SideEffectFree
-  public @PolyOwningCollection Iterator<T> iterator(
-      @PolyOwningCollection AbstractMostlySingletonSet<T> this) {
+  public Iterator<T> iterator() {
     return switch (state) {
       case EMPTY -> Collections.emptyIterator();
       case SINGLETON -> new SingletonIterator();
@@ -199,19 +198,22 @@ public abstract class AbstractMostlySingletonSet<T extends @Signed Object> imple
 
   @Override
   public boolean containsAll(
-      @GuardSatisfied AbstractMostlySingletonSet<T> this, @GuardSatisfied Collection<?> c) {
+      @GuardSatisfied AbstractMostlySingletonSet<T> this,
+      @GuardSatisfied Collection<? extends @MustCallUnknown @Nullable @UnknownSignedness Object> c) {
     throw new UnsupportedOperationException();
   }
 
   @Override
   public boolean retainAll(
-      @Shrinkable @GuardSatisfied AbstractMostlySingletonSet<T> this, Collection<?> c) {
+      @Shrinkable @GuardSatisfied AbstractMostlySingletonSet<T> this,
+      Collection<? extends @MustCallUnknown @Nullable @UnknownSignedness Object> c) {
     throw new UnsupportedOperationException();
   }
 
   @Override
   public boolean removeAll(
-      @Shrinkable @GuardSatisfied AbstractMostlySingletonSet<T> this, Collection<?> c) {
+      @Shrinkable @GuardSatisfied AbstractMostlySingletonSet<T> this,
+      Collection<? extends @MustCallUnknown @Nullable @UnknownSignedness Object> c) {
     throw new UnsupportedOperationException();
   }
 

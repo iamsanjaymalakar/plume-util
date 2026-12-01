@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.StringJoiner;
-import org.checkerframework.checker.collectionownership.qual.PolyOwningCollection;
 import org.checkerframework.checker.index.qual.IndexFor;
 import org.checkerframework.checker.index.qual.IndexOrHigh;
 import org.checkerframework.checker.index.qual.LengthOf;
@@ -284,6 +283,7 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
   // Can't write this @EnsuresQualifier because the @IndexFor needs an argument of "this".
   // @EnsuresQualifier(expression="#1", qualifier=IndexFor.class)
   @SideEffectFree
+  @SuppressWarnings("collectionownership:argument") // FP: SIList cannot hold resources
   /*package*/ final void checkIndex(int index) {
     if (index < 0 || index >= size()) {
       throw new IllegalArgumentException(
@@ -298,6 +298,7 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
    * @param toIndex high endpoint (exclusive) of the range
    * @throws IllegalArgumentException if the range is not valid for this
    */
+  @SuppressWarnings("collectionownership:argument") // FP: SIList cannot hold resources
   /*package*/ final void checkRange(int fromIndex, int toIndex) {
     if (fromIndex < 0 || fromIndex > toIndex || toIndex > size()) {
       throw new IllegalArgumentException(
@@ -343,6 +344,7 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
+    @SuppressWarnings("collectionownership:return") // FP: SIList cannot hold resources
     public SIList<E> subList(int fromIndex, int toIndex) {
       checkRange(fromIndex, toIndex);
       return this;
@@ -357,8 +359,7 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
-    public @PolyOwningCollection Iterator<E> iterator(
-        @PolyOwningCollection SimpleEmptyList<E> this) {
+    public Iterator<E> iterator() {
       return Collections.emptyIterator();
     }
   }
@@ -409,12 +410,13 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
+    @SuppressWarnings("collectionownership:return") // FP: SIList cannot hold resources
     public SIList<E> getSublistContaining(int index) {
       return this;
     }
 
     @Override
-    public @PolyOwningCollection Iterator<E> iterator(@PolyOwningCollection SingletonList<E> this) {
+    public Iterator<E> iterator() {
       return Collections.singleton(element).iterator();
     }
   }
@@ -476,12 +478,12 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
-    public @PolyOwningCollection Iterator<E> iterator(
-        @PolyOwningCollection OneMoreElementList<E> this) {
+    public Iterator<E> iterator() {
       return CollectionsP.iteratorPlusOne(list.iterator(), lastElement);
     }
 
     @Override
+    @SuppressWarnings("collectionownership:return") // FP: SIList cannot hold resources
     public SIList<E> getSublistContaining(@IndexFor("this") int index) {
       checkIndex(index);
       if (index < size - 1) {
@@ -536,13 +538,13 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
-    public @PolyOwningCollection Iterator<E> iterator(
-        @PolyOwningCollection SimpleArrayList<E> this) {
+    public Iterator<E> iterator() {
       // Use an unmodifiable view so that the client cannot call Iterator.remove().
       return Collections.unmodifiableList(delegate).iterator();
     }
 
     @Override
+    @SuppressWarnings("collectionownership:return") // FP: SIList cannot hold resources
     public SIList<E> getSublistContaining(int index) {
       return this;
     }
@@ -639,7 +641,7 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
-    public @PolyOwningCollection Iterator<E> iterator(@PolyOwningCollection ListOfLists<E> this) {
+    public Iterator<E> iterator() {
       List<Iterator<E>> itors = CollectionsP.mapList(SIList::iterator, lists);
       return CollectionsP.mergedIterator(itors.iterator());
     }
@@ -699,12 +701,13 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
+    @SuppressWarnings("collectionownership:return") // FP: SIList cannot hold resources
     public SIList<E> getSublistContaining(int index) {
       return this;
     }
 
     @Override
-    public @PolyOwningCollection Iterator<E> iterator(@PolyOwningCollection SimpleSubList<E> this) {
+    public Iterator<E> iterator() {
       return new SimpleSubListIterator();
     }
 

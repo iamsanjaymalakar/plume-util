@@ -13,7 +13,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
 import org.checkerframework.checker.collectionownership.qual.NotOwningCollection;
-import org.checkerframework.checker.collectionownership.qual.PolyOwningCollection;
 import org.checkerframework.checker.index.qual.GTENegativeOne;
 import org.checkerframework.checker.index.qual.IndexOrHigh;
 import org.checkerframework.checker.index.qual.LTEqLengthOf;
@@ -23,6 +22,7 @@ import org.checkerframework.checker.lock.qual.GuardSatisfied;
 import org.checkerframework.checker.modifiability.qual.Growable;
 import org.checkerframework.checker.modifiability.qual.IteratorPolyMod;
 import org.checkerframework.checker.modifiability.qual.Shrinkable;
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.checker.mustcall.qual.NotOwning;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
@@ -362,7 +362,9 @@ public class ArraySet<E extends @UnknownSignedness @Nullable Object> extends Abs
   }
 
   @Override
-  public boolean removeAll(@Shrinkable @IteratorPolyMod ArraySet<E> this, Collection<?> c) {
+  public boolean removeAll(
+      @Shrinkable @IteratorPolyMod ArraySet<E> this,
+      Collection<? extends @MustCallUnknown @Nullable @UnknownSignedness Object> c) {
     if (c.isEmpty()) {
       return false;
     }
@@ -388,7 +390,7 @@ public class ArraySet<E extends @UnknownSignedness @Nullable Object> extends Abs
   // iterators
 
   @Override
-  public @PolyOwningCollection Iterator<E> iterator(@PolyOwningCollection ArraySet<E> this) {
+  public Iterator<E> iterator(ArraySet<E> this) {
     return new ArraySetIterator();
   }
 

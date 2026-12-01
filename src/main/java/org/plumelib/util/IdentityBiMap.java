@@ -11,7 +11,9 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import org.checkerframework.checker.index.qual.NonNegative;
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.checker.signedness.qual.UnknownSignedness;
 import org.checkerframework.dataflow.qual.Pure;
 import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.dataflow.qual.SideEffectsOnly;
@@ -707,7 +709,8 @@ public final class IdentityBiMap<K, V> implements Map<K, V>, Serializable {
     // collection is larger; the results differ when c does not compare by identity.
     @Override
     @SuppressWarnings("nullness:methodref.param") // as in AbstractCollection, might pass null to c
-    public boolean removeAll(Collection<?> c) {
+    public boolean removeAll(
+        Collection<? extends @MustCallUnknown @Nullable @UnknownSignedness Object> c) {
       return removeIf(c::contains);
     }
   }
@@ -725,6 +728,8 @@ public final class IdentityBiMap<K, V> implements Map<K, V>, Serializable {
     }
 
     @Override
+    // The annotated JDK's Collection.remove has @EnsuresNonNullIf, but this view can contain null.
+    @SuppressWarnings("nullness:contracts.conditional.postcondition")
     public boolean remove(@Nullable Object o) {
       return removeKeyIfPresent(o);
     }
@@ -758,6 +763,8 @@ public final class IdentityBiMap<K, V> implements Map<K, V>, Serializable {
     }
 
     @Override
+    // The annotated JDK's Collection.remove has @EnsuresNonNullIf, but this view can contain null.
+    @SuppressWarnings("nullness:contracts.conditional.postcondition")
     public boolean remove(@Nullable Object o) {
       return inverse.removeKeyIfPresent(o);
     }

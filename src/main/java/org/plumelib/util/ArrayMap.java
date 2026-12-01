@@ -17,7 +17,6 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import org.checkerframework.checker.collectionownership.qual.NotOwningCollection;
-import org.checkerframework.checker.collectionownership.qual.PolyOwningCollection;
 import org.checkerframework.checker.index.qual.GTENegativeOne;
 import org.checkerframework.checker.index.qual.IndexOrHigh;
 import org.checkerframework.checker.index.qual.LessThan;
@@ -609,8 +608,7 @@ public class ArrayMap<K extends @UnknownSignedness Object, V extends @UnknownSig
     }
 
     @Override
-    public @PolyOwningCollection Iterator<@KeyFor("this") K> iterator(
-        @PolyOwningCollection KeySet this) {
+    public Iterator<@KeyFor("this") K> iterator() {
       return new KeyIterator();
     }
 
@@ -719,7 +717,7 @@ public class ArrayMap<K extends @UnknownSignedness Object, V extends @UnknownSig
     }
 
     @Override
-    public @PolyOwningCollection Iterator<V> iterator(@PolyOwningCollection Values this) {
+    public Iterator<V> iterator() {
       return new ValueIterator();
     }
 
@@ -823,8 +821,7 @@ public class ArrayMap<K extends @UnknownSignedness Object, V extends @UnknownSig
     }
 
     @Override
-    public @PolyOwningCollection Iterator<Map.@PolyModifiable Entry<@KeyFor("ArrayMap.this") K, V>>
-        iterator(@PolyOwningCollection EntrySet this) {
+    public Iterator<Map.@PolyModifiable Entry<@KeyFor("ArrayMap.this") K, V>> iterator() {
       return new EntryIterator();
     }
 

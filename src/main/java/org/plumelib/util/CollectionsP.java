@@ -1410,8 +1410,6 @@ public final class CollectionsP {
       private final AtomicBoolean used = new AtomicBoolean();
 
       @Override
-      @SuppressWarnings(
-          "collectionownership:override.receiver") // can't annotate due to anonymous class
       public Iterator<T> iterator() {
         if (used.getAndSet(true)) {
           throw new Error("Call iterator() just once");

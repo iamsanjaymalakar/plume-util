@@ -20,7 +20,6 @@ import java.util.NoSuchElementException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.checkerframework.checker.collectionownership.qual.NotOwningCollection;
-import org.checkerframework.checker.collectionownership.qual.PolyOwningCollection;
 import org.checkerframework.checker.index.qual.GTENegativeOne;
 import org.checkerframework.checker.index.qual.IndexFor;
 import org.checkerframework.checker.index.qual.IndexOrLow;
@@ -413,7 +412,6 @@ public class EntryReader extends LineNumberReader implements Iterable<String>, I
    *     of file
    */
   @Override
-  @SuppressWarnings("mustcall:argument") // the elements of `readers` are @MustCall({})
   public @Nullable String readLine(@GuardSatisfied @NotOwningCollection EntryReader this)
       throws IOException {
 
@@ -599,8 +597,7 @@ public class EntryReader extends LineNumberReader implements Iterable<String>, I
    */
   @SuppressWarnings("mustcall:override.return")
   @Override
-  public @MustCallAlias @PolyOwningCollection Iterator<String> iterator(
-      @MustCallAlias @PolyOwningCollection EntryReader this) {
+  public @MustCallAlias Iterator<String> iterator(@MustCallAlias EntryReader this) {
     return this;
   }
 
