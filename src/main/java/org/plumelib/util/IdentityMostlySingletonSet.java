@@ -64,6 +64,7 @@ public final class IdentityMostlySingletonSet<T extends Object>
   }
 
   /** Switch the representation of this from SINGLETON to ANY. */
+  @SuppressWarnings("allcheckers:purity.incorrect.sideeffectsonly") // set is assigned a fresh set
   @SideEffectsOnly("this")
   private void makeNonSingleton(
       @GuardSatisfied @NotOwningCollection IdentityMostlySingletonSet<T> this) {
