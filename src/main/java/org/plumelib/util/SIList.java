@@ -283,7 +283,6 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
   // Can't write this @EnsuresQualifier because the @IndexFor needs an argument of "this".
   // @EnsuresQualifier(expression="#1", qualifier=IndexFor.class)
   @SideEffectFree
-  @SuppressWarnings("collectionownership:argument") // FP: SIList cannot hold resources
   /*package*/ final void checkIndex(int index) {
     if (index < 0 || index >= size()) {
       throw new IllegalArgumentException(
@@ -298,7 +297,6 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
    * @param toIndex high endpoint (exclusive) of the range
    * @throws IllegalArgumentException if the range is not valid for this
    */
-  @SuppressWarnings("collectionownership:argument") // FP: SIList cannot hold resources
   /*package*/ final void checkRange(int fromIndex, int toIndex) {
     if (fromIndex < 0 || fromIndex > toIndex || toIndex > size()) {
       throw new IllegalArgumentException(
@@ -344,7 +342,6 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
-    @SuppressWarnings("collectionownership:return") // FP: SIList cannot hold resources
     public SIList<E> subList(int fromIndex, int toIndex) {
       checkRange(fromIndex, toIndex);
       return this;
@@ -410,7 +407,6 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
-    @SuppressWarnings("collectionownership:return") // FP: SIList cannot hold resources
     public SIList<E> getSublistContaining(int index) {
       return this;
     }
@@ -483,7 +479,6 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
-    @SuppressWarnings("collectionownership:return") // FP: SIList cannot hold resources
     public SIList<E> getSublistContaining(@IndexFor("this") int index) {
       checkIndex(index);
       if (index < size - 1) {
@@ -544,7 +539,6 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
-    @SuppressWarnings("collectionownership:return") // FP: SIList cannot hold resources
     public SIList<E> getSublistContaining(int index) {
       return this;
     }
@@ -701,7 +695,6 @@ public abstract class SIList<E> implements Iterable<E>, Serializable {
     }
 
     @Override
-    @SuppressWarnings("collectionownership:return") // FP: SIList cannot hold resources
     public SIList<E> getSublistContaining(int index) {
       return this;
     }
